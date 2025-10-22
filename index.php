@@ -11,19 +11,13 @@
 //----------------------------------------------------
 // CONFIG
 //----------------------------------------------------
-$DB_HOST = 'localhost';
-$DB_NAME = 'tareas';
-$DB_USER = 'tareas';
-$DB_PASS = 'Taller123.';
-
 //----------------------------------------------------
 // BOOTSTRAP
 //----------------------------------------------------
 session_start();
 header('Content-Type: text/html; charset=utf-8');
-
+require('db.php');
 env_check();
-$pdo = db_connect($DB_HOST, $DB_NAME, $DB_USER, $DB_PASS);
 $action = $_GET['action'] ?? 'home';
 
 //----------------------------------------------------
