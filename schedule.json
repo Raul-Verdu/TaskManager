@@ -16,9 +16,9 @@
       "start": "09:50",
       "end": "10:45",
       "classes": {
-        "1": { "subject_id": null },
+        "1": { "subject_id": 5 },
         "2": { "subject_id": 4 },
-        "3": { "subject_id": null },
+        "3": { "subject_id": 2 },
         "4": { "subject_id": 4 },
         "5": { "subject_id": 1 }
       }
@@ -32,9 +32,9 @@
       "start": "11:15",
       "end": "12:10",
       "classes": {
-        "1": { "subject_id": null },
+        "1": { "subject_id": 5 },
         "2": { "subject_id": 4 },
-        "3": { "subject_id": null },
+        "3": { "subject_id": 2 },
         "4": { "subject_id": 4 },
         "5": { "subject_id": 3 }
       }
@@ -46,8 +46,8 @@
       "classes": {
         "1": { "subject_id": 1 },
         "2": { "subject_id": 4 },
-        "3": { "subject_id": null },
-        "4": { "subject_id": null },
+        "3": { "subject_id": 5 },
+        "4": { "subject_id": 2 },
         "5": { "subject_id": 3 }
       }
     },
@@ -57,9 +57,9 @@
       "end": "14:00",
       "classes": {
         "1": { "subject_id": 1 },
-        "2": { "subject_id": null },
-        "3": { "subject_id": null },
-        "4": { "subject_id": null },
+        "2": { "subject_id": 2 },
+        "3": { "subject_id": 5 },
+        "4": { "subject_id": 2 },
         "5": { "subject_id": 3 }
       }
     }
