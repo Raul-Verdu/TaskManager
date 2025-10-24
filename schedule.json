@@ -1,0 +1,68 @@
+{
+  "days": {
+    "1": "Lunes",
+    "2": "Martes",
+    "3": "Miércoles",
+    "4": "Jueves",
+    "5": "Viernes"
+  },
+  "break": {
+    "start": "10:45",
+    "end": "11:15",
+    "label": "Recreo"
+  },
+  "timeSlots": [
+    {
+      "start": "09:50",
+      "end": "10:45",
+      "classes": {
+        "1": { "subject_id": null },
+        "2": { "subject_id": 4 },
+        "3": { "subject_id": null },
+        "4": { "subject_id": 4 },
+        "5": { "subject_id": 1 }
+      }
+    },
+    {
+      "start": "10:45",
+      "end": "11:15",
+      "classes": {}
+    },
+    {
+      "start": "11:15",
+      "end": "12:10",
+      "classes": {
+        "1": { "subject_id": null },
+        "2": { "subject_id": 4 },
+        "3": { "subject_id": null },
+        "4": { "subject_id": 4 },
+        "5": { "subject_id": 3 }
+      }
+    },
+
+    {
+      "start": "12:10",
+      "end": "13:05",
+      "classes": {
+        "1": { "subject_id": 1 },
+        "2": { "subject_id": 4 },
+        "3": { "subject_id": null },
+        "4": { "subject_id": null },
+        "5": { "subject_id": 3 }
+      }
+    },
+
+    {
+      "start": "13:05",
+      "end": "14:00",
+      "classes": {
+        "1": { "subject_id": 1 },
+        "2": { "subject_id": null },
+        "3": { "subject_id": null },
+        "4": { "subject_id": null },
+        "5": { "subject_id": 3 }
+      }
+    }
+  ],
+  "notes": "El bloque entre break.start y break.end se pinta como descanso con break.label en todos los días."
+}

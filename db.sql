@@ -35,15 +35,3 @@ CREATE TABLE IF NOT EXISTS task_completions (
                 CONSTRAINT fk_completion_task FOREIGN KEY (task_id) REFERENCES tasks(id) ON DELETE CASCADE,
                 CONSTRAINT fk_completion_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE IF NOT EXISTS schedule (
-  id          INT AUTO_INCREMENT PRIMARY KEY,
-  day         TINYINT NOT NULL COMMENT '0=Domingo ... 6=Sábado',
-  start_time  TIME NOT NULL,
-  end_time    TIME NOT NULL,
-  subject_id  INT NOT NULL,
-  location    VARCHAR(120) NULL,
-  notes       TEXT NULL,
-  CONSTRAINT fk_schedule_subject FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE,
-  INDEX idx_day_time (day, start_time)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

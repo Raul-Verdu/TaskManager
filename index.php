@@ -505,7 +505,7 @@ function handle_home(PDO $pdo): void {
         $selected_subject_ids = $cookieCsv !== '' ? array_map('intval', array_filter(explode(',', $cookieCsv))) : [];
     }
 
-    $topbar = nav_bar();
+    $topbar = nav_bar('tareas');
 
     // Obtenemos asignaturas
     $subjects = $pdo->query('SELECT id, name, color FROM subjects ORDER BY name')->fetchAll(PDO::FETCH_ASSOC);
@@ -656,11 +656,30 @@ function current_user_name(): string { return (string)($_SESSION['user_name'] ??
 function esc($s): string { return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function validate_date($s): bool { $d = DateTime::createFromFormat('Y-m-d', $s); return $d && $d->format('Y-m-d') === $s; }
 
-function nav_bar(): string {
+function nav_bar(string $active = 'tareas'): string {
+    // $active puede ser 'tareas' o 'horario'
+
     $auth = is_logged_in()
         ? '<div class="auth">👋 ' . esc(current_user_name()) . ' · <a href="?action=logout" class="btn btn-ghost">Salir</a></div>'
         : '<div class="auth"><a href="?action=login" class="btn btn-ghost">Entrar</a> <a href="?action=register" class="btn">Registro</a></div>';
-    return '<div class="topbar card"><h2>📚 Lista de tareas</h2>' . $auth . '</div>';
+
+    // clases dinámicas para marcar la pestaña activa
+    $tareasClass  = 'nav-link' . ($active === 'tareas'  ? ' active' : '');
+    $horarioClass = 'nav-link' . ($active === 'horario' ? ' active' : '');
+
+    // Nota: "?" apunta a la lista de tareas (tasks_app.php)
+    //       "horario.php" apunta al horario
+    return '
+    <div class="topbar card">
+        <div class="topbar-left">
+            <div class="app-title">📚 Lista de tareas</div>
+            <nav class="nav-main">
+                <a class="'.$tareasClass.'" href="?">Tareas</a>
+                <a class="'.$horarioClass.'" href="horario.php">Horario</a>
+            </nav>
+        </div>
+        '.$auth.'
+    </div>';
 }
 
 function page(string $title, string $body): string {
@@ -688,36 +707,194 @@ function form_errors(array $errors): string {
 
 function styles(): string { return <<<CSS
 :root { --bg:#0b0e14; --card:#121826; --muted:#9aa4b2; --text:#e5e7eb; --accent:#4f46e5; --over:#ef4444; }
-*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,Arial,sans-serif;background:var(--bg);color:var(--text)}
-.container{max-width:1100px;margin:0 auto;padding:16px}
-.topbar{display:flex;justify-content:space-between;align-items:center}
-.card{background:var(--card);border:1px solid #23293a;border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);margin:12px 0}
-.btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;border:none;cursor:pointer}
+
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text)
+}
+.container{
+    max-width:1100px;
+    margin:0 auto;
+    padding:16px
+}
+
+/* TOPBAR / NAV */
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:12px;
+}
+.topbar-left{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+.app-title{
+    font-size:16px;
+    font-weight:600;
+    line-height:1.2;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+/* pestañas navegación */
+.nav-main{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+.nav-link{
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:8px;
+    background:transparent;
+    border:1px solid #2a3247;
+    color:#d1d5db;
+    font-size:14px;
+    line-height:1.2;
+    text-decoration:none;
+}
+.nav-link:hover{
+    background:#1e2538;
+}
+.nav-link.active{
+    background:var(--accent);
+    border:1px solid var(--accent);
+    color:#fff;
+    font-weight:600;
+}
+
+.auth{
+    display:flex;
+    align-items:center;
+    gap:12px
+}
+
+/* CARDS / BOTONES / FORM / LAYOUT */
+.card{
+    background:var(--card);
+    border:1px solid #23293a;
+    border-radius:16px;
+    padding:16px;
+    box-shadow:0 8px 24px rgba(0,0,0,.25);
+    margin:12px 0
+}
+.btn{
+    display:inline-block;
+    background:var(--accent);
+    color:#fff;
+    padding:10px 14px;
+    border-radius:10px;
+    text-decoration:none;
+    border:none;
+    cursor:pointer
+}
 .btn:hover{opacity:.9}
-.btn-ghost{background:transparent;border:1px solid #2a3247;color:#d1d5db;padding:8px 12px;border-radius:10px;cursor:pointer;text-decoration:none}
+.btn-ghost{
+    background:transparent;
+    border:1px solid #2a3247;
+    color:#d1d5db;
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer;
+    text-decoration:none
+}
 .form label{display:block;margin:8px 0}
-.form input,.form select,.form textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #2a3247;background:#0e1422;color:#fff}
-.errors{border:1px solid #4b5563}
-.grid{display:grid;grid-template-columns:1fr;gap:16px}
-@media(min-width:900px){.grid{grid-template-columns:3fr 1fr}}
-.meta{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;color:var(--muted)}
-.meta span{display:inline-flex;align-items:center;gap:6px}
-.task{position:relative;padding-left:14px;border-left:4px solid var(--subject-color,#888)}
-.task .badge{position:absolute;left:-2px;top:12px;width:8px;height:24px;border-radius:4px}
-.task header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.form input,.form select,.form textarea{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #2a3247;
+    background:#0e1422;
+    color:#fff
+}
+.errors{
+    border:1px solid #4b5563
+}
+
+/* GRID GENERAL DE LA PÁGINA PRINCIPAL */
+.grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px
+}
+@media(min-width:900px){
+    .grid{
+        grid-template-columns:3fr 1fr
+    }
+}
+
+/* BLOQUES DE INFO DE TAREAS */
+.meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:8px 0;
+    color:var(--muted)
+}
+.meta span{
+    display:inline-flex;
+    align-items:center;
+    gap:6px
+}
+.task{
+    position:relative;
+    padding-left:14px;
+    border-left:4px solid var(--subject-color,#888)
+}
+.task .badge{
+    position:absolute;
+    left:-2px;
+    top:12px;
+    width:8px;
+    height:24px;
+    border-radius:4px
+}
+.task header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px
+}
 .task h3{margin:0}
-.task .avg{color:#a5b4fc;font-weight:600}
-.task .desc{margin:10px 0;color:#dbeafe}
-.task .actions{margin-top:6px}
-.task .task-link{border-bottom:1px dotted #a5b4fc;color:#a5b4fc}
-.overdue{color:var(--over)}
-.complete-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+.task .avg{
+    color:#a5b4fc;
+    font-weight:600
+}
+.task .desc{
+    margin:10px 0;
+    color:#dbeafe
+}
+.task .actions{
+    margin-top:6px
+}
+.task .task-link{
+    border-bottom:1px dotted #a5b4fc;
+    color:#a5b4fc
+}
+.overdue{
+    color:var(--over)
+}
+.complete-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:12px
+}
 .w80{max-width:110px}
+
 .muted{color:var(--muted)}
 .center{text-align:center}
 .side-actions h3{margin-top:0}
-.auth{display:flex;align-items:center;gap:12px}
 CSS; }
+
 
 // ----------------------------------------------------
 // End of file
